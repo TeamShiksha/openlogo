@@ -24,62 +24,71 @@ const TextSection = ({ config, handlers, activeTool }) => (
     </summary>
     <div className={styles.sectionContent}>
       <Button
+        variant="secondary"
         onClick={handlers.addText}
         title="Add Text"
-        className={activeTool === "text" ? styles.active : ""}
+        className={`${styles.actionBtn} ${activeTool === "text" ? styles.active : ""}`}
       >
-        <Type size={20} />
+        <Type size={16} />
+        <span>Add Text</span>
       </Button>
-      <select
-        className={styles.select}
-        value={config.font}
-        onChange={handlers.changeFont}
-      >
-        {[
-          "Arial",
-          "Helvetica",
-          "Times New Roman",
-          "Courier New",
-          "Georgia",
-          "Verdana",
-        ].map((font) => (
-          <option key={font} value={font}>
-            {font}
-          </option>
-        ))}
-      </select>
-      <select
-        className={styles.select}
-        value={config.fontSize}
-        onChange={handlers.changeSize}
-      >
-        {[8, 12, 16, 24, 32, 40, 48, 64].map((size) => (
-          <option key={size} value={size}>
-            {size}
-          </option>
-        ))}
-      </select>
+      <div className={styles.selectRow}>
+        <select
+          className={styles.select}
+          value={config.font}
+          onChange={handlers.changeFont}
+          aria-label="Font family"
+        >
+          {[
+            "Arial",
+            "Helvetica",
+            "Times New Roman",
+            "Courier New",
+            "Georgia",
+            "Verdana",
+          ].map((font) => (
+            <option key={font} value={font}>
+              {font}
+            </option>
+          ))}
+        </select>
+        <select
+          className={`${styles.select} ${styles.sizeSelect}`}
+          value={config.fontSize}
+          onChange={handlers.changeSize}
+          aria-label="Font size"
+        >
+          {[8, 12, 16, 24, 32, 40, 48, 64].map((size) => (
+            <option key={size} value={size}>
+              {size}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className={styles.btnGroup}>
         <Button
+          variant="secondary"
           className={config.bold ? styles.active : ""}
           onClick={() => handlers.toggleStyle("bold")}
           title="Bold"
         >
-          <Bold size={16} />
+          <Bold size={15} />
         </Button>
         <Button
+          variant="secondary"
           className={config.italic ? styles.active : ""}
           onClick={() => handlers.toggleStyle("italic")}
           title="Italic"
         >
-          <Italic size={16} />
+          <Italic size={15} />
         </Button>
         <Button
+          variant="secondary"
           className={config.underline ? styles.active : ""}
           onClick={() => handlers.toggleStyle("underline")}
           title="Underline"
         >
-          <Underline size={16} />
+          <Underline size={15} />
         </Button>
       </div>
     </div>
@@ -110,8 +119,9 @@ const ShapeSection = ({ config, handlers }) => (
       <ChevronDown className={styles.chevronIcon} />
     </summary>
     <div className={styles.sectionContent}>
-      <div className={styles.btnGroup} style={{ marginBottom: "10px" }}>
+      <div className={styles.btnGroup}>
         <Button
+          variant="secondary"
           className={config.isFilled ? styles.active : ""}
           onClick={() => handlers.setFilled(true)}
           title="Fill"
@@ -119,6 +129,7 @@ const ShapeSection = ({ config, handlers }) => (
           Fill
         </Button>
         <Button
+          variant="secondary"
           className={!config.isFilled ? styles.active : ""}
           onClick={() => handlers.setFilled(false)}
           title="Outline"
@@ -130,20 +141,21 @@ const ShapeSection = ({ config, handlers }) => (
         {[
           {
             type: "rectangle",
-            icon: <SquareIcon size={18} />,
+            icon: <SquareIcon size={17} />,
             title: "Rectangle",
           },
-          { type: "circle", icon: <CircleIcon size={18} />, title: "Circle" },
+          { type: "circle", icon: <CircleIcon size={17} />, title: "Circle" },
           {
             type: "triangle",
-            icon: <TriangleIcon size={18} />,
+            icon: <TriangleIcon size={17} />,
             title: "Triangle",
           },
-          { type: "line", icon: <Minus size={18} />, title: "Line" },
-          { type: "arrow", icon: <ArrowRight size={18} />, title: "Arrow" },
+          { type: "line", icon: <Minus size={17} />, title: "Line" },
+          { type: "arrow", icon: <ArrowRight size={17} />, title: "Arrow" },
         ].map((shape) => (
           <Button
             key={shape.type}
+            variant="secondary"
             onClick={() => handlers.addShape(shape.type)}
             title={shape.title}
           >
@@ -173,32 +185,29 @@ const DrawSection = ({ config, handlers }) => (
     </summary>
     <div className={styles.sectionContent}>
       <Button
-        className={config.isDrawing ? styles.active : ""}
+        variant="secondary"
+        className={`${styles.actionBtn} ${config.isDrawing ? styles.active : ""}`}
         onClick={handlers.toggleDrawing}
         title="Pen Tool"
       >
-        <Pencil size={20} />
+        <Pencil size={16} />
+        <span>Pen Tool</span>
       </Button>
-      <div className={styles.sliderWrapper} style={{ marginTop: "15px" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginBottom: "5px",
-          }}
-        >
-          <label style={{ fontSize: "12px", color: "#666" }}>Brush Size</label>
-          <span style={{ fontSize: "12px", fontWeight: "bold" }}>
-            {config.brushSize}
-          </span>
+      <div className={styles.sliderWrapper}>
+        <div className={styles.sliderHeader}>
+          <label className={styles.sliderLabel} htmlFor="brush-size-range">
+            Brush Size
+          </label>
+          <span className={styles.sliderValue}>{config.brushSize}px</span>
         </div>
         <input
+          id="brush-size-range"
           type="range"
           min="1"
           max="50"
           value={config.brushSize}
           onChange={(e) => handlers.setBrushSize(parseInt(e.target.value, 10))}
-          style={{ width: "100%", cursor: "pointer" }}
+          className={styles.rangeInput}
         />
       </div>
     </div>
@@ -239,15 +248,23 @@ export default function ToolbarSection({
         handlers={handlers.drawing}
         activeTool={activeTool}
       />
-      <div className={styles.sidebarSection}>
-        <Button
-          className={styles.primaryBtn}
-          onClick={handlers.triggerImageUpload}
-          title="Import Image"
-        >
-          <ArrowUpFromLine size={20} />
-        </Button>
-      </div>
+      <details open className={styles.sidebarSection}>
+        <summary className={styles.sidebarHeading}>
+          <span>Media</span>
+          <ChevronDown className={styles.chevronIcon} />
+        </summary>
+        <div className={styles.sectionContent}>
+          <Button
+            variant="primary"
+            className={`${styles.actionBtn} ${styles.primaryBtn}`}
+            onClick={handlers.triggerImageUpload}
+            title="Import Image"
+          >
+            <ArrowUpFromLine size={16} />
+            <span>Import Image</span>
+          </Button>
+        </div>
+      </details>
     </aside>
   );
 }
