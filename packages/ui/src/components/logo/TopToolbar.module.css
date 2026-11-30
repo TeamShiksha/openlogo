@@ -2,52 +2,51 @@
 .topToolbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   position: relative;
   background: var(--white);
-  padding: 12px 24px;
+  padding: 10px 20px;
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow);
   z-index: 10;
+  flex-wrap: wrap;
 }
 
-.toolbarSection {
-  width: 100%;
+.toolbarLeft {
   display: flex;
   align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.toolbarMidSection {
-  margin: 0 auto;
-  width: 100%;
+.toolbarRight {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.toolbarSection .primaryBtn {
-  background: var(--primary);
-  color: var(--white);
-  border: none;
+.toolGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.toolbarSection .primaryBtn:hover {
-  background: var(--primary-hover);
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-color);
+  margin: 0 4px;
 }
 
-.sectionLabel {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--description);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-.topToolbar button,
-.topToolbar .exportSelect {
-  padding: 8px 14px;
-  border: none;
+.topToolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
   background: var(--table-background);
   color: var(--black);
   font-weight: 600;
@@ -57,41 +56,77 @@
   transition: all 0.2s ease;
 }
 
-.toolbarMidSection .exportSelect {
-  border: 1px solid var(--border-color);
-}
-.topToolbar button {
-  border: 1px solid var(--border-color);
+.topToolbar .iconBtn {
+  width: 36px;
+  padding: 0;
 }
 
-.topToolbar button:hover,
-.topToolbar .exportSelect:hover {
+.topToolbar button:hover:not(:disabled) {
   background: var(--primary-focus);
+  border-color: var(--primary);
   transform: translateY(-1px);
 }
 
-.topToolbar button:active {
+.topToolbar button:active:not(:disabled) {
   transform: translateY(0);
 }
 
+.resetBtn {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.topToolbar .primaryBtn {
+  background: var(--primary);
+  color: var(--white-fixed);
+  border: 1px solid var(--primary);
+  padding: 0 16px;
+}
+
+.topToolbar .primaryBtn:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.topToolbar .primaryBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.colorWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
 .colorPicker {
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--border-color);
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
   padding: 3px;
+  background: var(--table-background);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .colorPicker:hover {
   border-color: var(--primary);
-  transform: scale(1.05);
+  transform: scale(1.04);
+}
+
+.exportGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .exportSelect {
-  padding: 8px 14px;
-  border: none;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
   background: var(--table-background);
   color: var(--black);
   font-weight: 600;
@@ -101,19 +136,30 @@
   transition: all 0.2s ease;
 }
 
-@media (max-width: 640px) {
+.exportSelect:hover {
+  background: var(--primary-focus);
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
   .topToolbar {
-    flex-direction: column;
-    justify-content: start;
-    gap: 12px;
-    padding: 12px 16px;
-    flex-wrap: wrap;
+    padding: 10px 14px;
+    justify-content: center;
   }
 
-  .toolbarSection {
-    width: 100%;
+  .toolbarLeft,
+  .toolbarRight {
     justify-content: center;
-    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .divider {
+    display: none;
+  }
+
+  .topToolbar {
     gap: 8px;
+    padding: 10px 12px;
   }
 }

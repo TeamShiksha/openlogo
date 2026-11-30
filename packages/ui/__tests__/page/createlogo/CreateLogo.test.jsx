@@ -339,4 +339,24 @@ describe("CreateLogo", () => {
     expect(colorPicker).toBeInTheDocument();
     expect(colorPicker).toHaveAttribute("type", "color");
   });
+
+  it("toggles sidebar aria-expanded state when toggle button is clicked", () => {
+    renderCreateLogo();
+
+    const toggleBtn = screen.getByTitle("Toggle sidebar");
+    expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(toggleBtn);
+    expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("renders grouped toolbar sections with accessible labels", () => {
+    renderCreateLogo();
+
+    expect(screen.getByRole("group", { name: "History" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("group", { name: "Object actions" })
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Export format")).toBeInTheDocument();
+  });
 });

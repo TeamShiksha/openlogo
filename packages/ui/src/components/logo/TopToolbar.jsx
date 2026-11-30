@@ -13,48 +13,39 @@ import styles from "./TopToolbar.module.css";
 import PropTypes from "prop-types";
 import { useMemo } from "react";
 
-const toolbarButtons = [
+const historyButtons = [
   {
-    icon: <ChevronLeft size={18} />,
-    title: "Toggle sidebar",
-    action: "toggle",
-    variant: "secondary",
-  },
-  {
-    icon: <Copy size={18} />,
-    title: "Duplicate (Ctrl+D)",
-    action: "duplicate",
-    variant: "secondary",
-  },
-  {
-    icon: <Trash size={18} />,
-    title: "Delete (Del)",
-    action: "delete",
-    variant: "secondary",
-  },
-  {
-    icon: <AArrowUp size={18} />,
-    title: "Bring to Front",
-    action: "front",
-    variant: "secondary",
-  },
-  {
-    icon: <AArrowDown size={18} />,
-    title: "Send to Back",
-    action: "back",
-    variant: "secondary",
-  },
-  {
-    icon: <Undo size={18} />,
+    icon: <Undo size={17} />,
     title: "Undo",
     action: "undo",
-    variant: "secondary",
   },
   {
-    icon: <Redo size={18} />,
+    icon: <Redo size={17} />,
     title: "Redo",
     action: "redo",
-    variant: "secondary",
+  },
+];
+
+const objectButtons = [
+  {
+    icon: <Copy size={17} />,
+    title: "Duplicate (Ctrl+D)",
+    action: "duplicate",
+  },
+  {
+    icon: <Trash size={17} />,
+    title: "Delete (Del)",
+    action: "delete",
+  },
+  {
+    icon: <AArrowUp size={17} />,
+    title: "Bring to Front",
+    action: "front",
+  },
+  {
+    icon: <AArrowDown size={17} />,
+    title: "Send to Back",
+    action: "back",
   },
 ];
 
@@ -92,57 +83,96 @@ export default function TopToolbar({
     actions[action]?.();
   };
 
-  const updatedToolbarButtons = useMemo(() => {
-    return toolbarButtons.map((btn) =>
-      btn.action === "toggle"
-        ? {
-            ...btn,
-            icon: sidebarOpen ? <ChevronLeft size={18} /> : <Menu size={18} />,
-          }
-        : btn
-    );
-  }, [sidebarOpen]);
+  const toggleIcon = useMemo(
+    () => (sidebarOpen ? <ChevronLeft size={18} /> : <Menu size={18} />),
+    [sidebarOpen]
+  );
 
   return (
-    <div className={styles.topToolbar}>
-      <div className={styles.toolbarSection}>
-        <div className={styles.toolbarMidSection}>
-          {updatedToolbarButtons.map((btn, index) => (
+    <header className={styles.topToolbar}>
+      <div className={styles.toolbarLeft}>
+        <Button
+          onClick={() => handleButtonClick("toggle")}
+          title="Toggle sidebar"
+          aria-expanded={sidebarOpen}
+          variant="secondary"
+          className={styles.iconBtn}
+        >
+          {toggleIcon}
+        </Button>
+
+        <span className={styles.divider} aria-hidden="true" />
+
+        <div className={styles.toolGroup} role="group" aria-label="History">
+          {historyButtons.map((btn) => (
             <Button
-              key={index}
+              key={btn.action}
               onClick={() => handleButtonClick(btn.action)}
               title={btn.title}
-              variant={btn.variant}
+              variant="secondary"
+              className={styles.iconBtn}
             >
               {btn.icon}
             </Button>
           ))}
+        </div>
+
+        <span className={styles.divider} aria-hidden="true" />
+
+        <div
+          className={styles.toolGroup}
+          role="group"
+          aria-label="Object actions"
+        >
+          {objectButtons.map((btn) => (
+            <Button
+              key={btn.action}
+              onClick={() => handleButtonClick(btn.action)}
+              title={btn.title}
+              variant="secondary"
+              className={styles.iconBtn}
+            >
+              {btn.icon}
+            </Button>
+          ))}
+        </div>
+
+        <span className={styles.divider} aria-hidden="true" />
+
+        <div className={styles.toolGroup}>
+          <label className={styles.colorWrapper}>
+            <input
+              type="color"
+              value={currentColor}
+              onChange={handleChangeColor}
+              className={styles.colorPicker}
+              title="Color"
+            />
+          </label>
 
           <Button
             onClick={resetCanvas}
             title="Reset Canvas"
             variant="secondary"
+            className={styles.resetBtn}
           >
-            <span style={{ fontSize: "12px", fontWeight: "bold" }}>RESET</span>
+            <span>RESET</span>
           </Button>
+        </div>
+      </div>
 
-          <input
-            type="color"
-            value={currentColor}
-            onChange={handleChangeColor}
-            className={styles.colorPicker}
-            title="Color"
-          />
-
-          <Button
-            onClick={handleUploadClick}
-            title="Upload"
-            className={styles.primaryBtn}
-            disabled={isGuest}
-            variant="primary"
+      <div className={styles.toolbarRight}>
+        <div className={styles.exportGroup}>
+          <select
+            className={styles.exportSelect}
+            value={exportType}
+            onChange={(e) => setExportType(e.target.value)}
+            aria-label="Export format"
           >
-            Upload
-          </Button>
+            <option value="png">PNG</option>
+            <option value="svg">SVG</option>
+            <option value="json">JSON</option>
+          </select>
 
           <Button
             onClick={handleExport}
@@ -153,19 +183,19 @@ export default function TopToolbar({
           >
             EXPORT
           </Button>
-
-          <select
-            className={styles.exportSelect}
-            value={exportType}
-            onChange={(e) => setExportType(e.target.value)}
-          >
-            <option value="png">PNG</option>
-            <option value="svg">SVG</option>
-            <option value="json">JSON</option>
-          </select>
         </div>
+
+        <Button
+          onClick={handleUploadClick}
+          title="Upload"
+          className={styles.primaryBtn}
+          disabled={isGuest}
+          variant="primary"
+        >
+          Upload
+        </Button>
       </div>
-    </div>
+    </header>
   );
 }
 

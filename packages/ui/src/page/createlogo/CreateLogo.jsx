@@ -122,10 +122,21 @@ export default function CreateLogo({ openAuthModal }) {
     const canvas = canvasControls.fabricCanvasRef.current;
     if (!canvas) return;
 
-    const newWidth = Math.min(window.innerWidth - 40, 900);
+    const isDesktop = window.innerWidth > 768;
+    const sidebarOffset = isDesktop && sidebarOpen ? 240 : 0;
+    const availableWidth = Math.max(
+      280,
+      window.innerWidth - sidebarOffset - 64
+    );
+    const newWidth = Math.min(availableWidth, 900);
+    const newHeight =
+      window.innerWidth < 768
+        ? 400
+        : Math.min(Math.max(420, window.innerHeight - 200), 650);
+
     canvas.setDimensions({
       width: newWidth,
-      height: window.innerWidth < 768 ? 400 : 650,
+      height: newHeight,
     });
     canvas.renderAll();
     canvasControls.saveHistory();
@@ -337,9 +348,19 @@ export default function CreateLogo({ openAuthModal }) {
           activeTool={activeTool}
         />
 
-        <div className={styles.canvasWrapper}>
-          <canvas ref={canvasControls.canvasRef} />
-        </div>
+        {sidebarOpen && (
+          <div
+            className={styles.sidebarBackdrop}
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        <main className={styles.canvasWrapper}>
+          <div className={styles.canvasStage}>
+            <canvas ref={canvasControls.canvasRef} />
+          </div>
+        </main>
       </div>
 
       <input

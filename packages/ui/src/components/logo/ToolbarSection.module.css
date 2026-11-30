@@ -1,18 +1,23 @@
 /* ====================== SIDEBAR ====================== */
 .sidebar {
-  height: 92%;
-  width: 88px;
+  width: 240px;
+  height: 100%;
   background: var(--white);
   border-right: 1px solid var(--border-color);
-  padding: 10px 6px;
-  position: absolute;
+  padding: 14px 12px;
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   box-shadow: var(--shadow);
   z-index: 5;
+  flex-shrink: 0;
+  transition:
+    width 0.25s ease,
+    padding 0.25s ease,
+    opacity 0.2s ease,
+    border-color 0.25s ease;
 
   /* Firefox */
   scrollbar-width: none;
@@ -27,15 +32,33 @@
   height: 0;
 }
 
+.sidebar.open {
+  width: 240px;
+  padding: 14px 12px;
+  border-right: 1px solid var(--border-color);
+  opacity: 1;
+}
+
+.sidebar.closed {
+  width: 0;
+  padding: 14px 0;
+  border-right: none;
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ====================== DETAILS ====================== */
 .sidebarSection {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.sidebarSection .select {
-  margin-top: 6px;
+.sidebarSection:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 /* ====================== SUMMARY ====================== */
@@ -44,15 +67,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 6px;
+  padding: 6px 8px;
   cursor: pointer;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--description);
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.7px;
   transition: background 0.2s ease;
+  user-select: none;
 }
 
 .sidebarHeading:hover {
@@ -65,8 +89,8 @@
 
 /* ====================== CHEVRON ====================== */
 .chevronIcon {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   color: var(--description);
   transition: transform 0.25s ease;
 }
@@ -75,44 +99,53 @@
   transform: rotate(180deg);
 }
 
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+}
+
 /* ====================== BUTTONS ====================== */
 .sidebar button {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   height: 36px;
   width: 100%;
   background: var(--table-background);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-
+  border-radius: 8px;
   color: var(--black);
-  font-size: 16px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-
   transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .sidebar button:hover {
   background: var(--primary-focus);
   border-color: var(--primary);
   transform: translateY(-1px);
-  box-shadow: var(--shadow);
 }
 
 .sidebar button:active {
   transform: translateY(0);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
-button.active {
+.actionBtn {
+  justify-content: center;
+  padding: 0 12px;
+}
+
+.sidebar button.active {
   background: var(--primary);
-  color: var(--white);
+  color: var(--white-fixed);
   border-color: var(--primary);
 }
 
-button.active:hover {
+.sidebar button.active:hover {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
 }
@@ -122,115 +155,107 @@ button.active:hover {
   height: 40px;
   width: 100%;
   background: var(--primary);
-  color: var(--white);
-
+  color: var(--white-fixed);
   border: none;
-  font-size: 16px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .sidebarSection .primaryBtn:hover {
   background: var(--primary-hover);
 }
 
-/* ====================== SHAPES ====================== */
-.shapeGrid {
+/* ====================== SELECT & ROWS ====================== */
+.selectRow {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr 68px;
+  gap: 8px;
 }
 
-.shapeGrid button {
-  font-size: 18px;
-  border: 1px solid var(--border-color);
-}
-
-/* ====================== SELECT ====================== */
 .select {
   width: 100%;
-  padding: 10px 6px;
+  height: 36px;
+  padding: 0 8px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--table-background);
-  text-align: center;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--black);
+  cursor: pointer;
 }
 
+.select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.sizeSelect {
+  text-align: center;
+}
+
+/* ====================== BUTTON GROUPS ====================== */
 .btnGroup {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 6px;
 }
 
-.btnGroup button {
-  margin-top: 6px;
+/* ====================== SHAPES ====================== */
+.shapeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.shapeGrid button {
+  height: 38px;
+}
+
+/* ====================== DRAW SLIDER ====================== */
+.sliderWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--table-background);
   border: 1px solid var(--border-color);
 }
 
-.sectionContent {
+.sliderHeader {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.sectionContent .btnGroup {
-  flex-direction: column;
+.sliderLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--description);
 }
 
-.drawControls {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.sliderValue {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--black);
 }
 
-.sliderWrapper {
+.rangeInput {
   width: 100%;
+  cursor: pointer;
+  accent-color: var(--primary);
 }
 
-/* Sidebar collapse */
-.sidebar {
-  transition:
-    width 0.3s ease,
-    padding 0.3s ease,
-    border 0.3s ease;
-  flex-shrink: 0;
-}
-
-.sidebar.open {
-  width: 88px;
-  padding: 10px 6px;
-  border-right: 1px solid var(--border-color);
-  box-shadow: var(--shadow);
-  opacity: 1;
-}
-
-.sidebar.closed {
-  width: 0;
-  padding: 0;
-  border-right: none;
-  box-shadow: none;
-  opacity: 0;
-}
-
-@media (max-width: 840px) {
+/* ====================== RESPONSIVE DRAWER ====================== */
+@media (max-width: 768px) {
   .sidebar {
-    height: 86.5%;
-  }
-}
-
-@media (max-width: 640px) {
-  .sidebar {
-    height: 86vh;
-  }
-}
-
-@media (max-width: 420px) {
-  .sidebar {
-    height: 80vh;
-  }
-}
-
-@media (max-width: 318px) {
-  .sidebar {
-    height: 74vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 20;
   }
 }
